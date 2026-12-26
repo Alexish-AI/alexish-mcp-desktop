@@ -2,13 +2,23 @@
 
 **[Русский](README.ru.md)** · English · [Alexish AI](https://github.com/Alexish-AI)
 
-**Use ChatGPT to work with files, apps and code on your Windows PC.** Alexish MCP Desktop connects ChatGPT to the computer through an OpenAI tunnel. Ask a question in the chat and the local app can get the evidence you need, from a line in a CSV file to the error message in an open window.
+**Connect your Windows PC to the ChatGPT conversations you already have in your browser.** Alexish MCP Desktop brings 39 tools to ChatGPT through an OpenAI tunnel. You choose which folders and windows to share.
 
 **[Download for Windows x64](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.1/Alexish-MCP-Desktop-Setup-0.7.1.exe)** · [SHA-256](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.1/SHA256SUMS.txt) · [Explore all 39 tools](#tools) · [Setup](#setup) · [Permissions](#permissions)
 
-> “My last export dropped the zeros from product codes. Compare the sample file with the export, find the first difference and show me where the exporter formats that column. Don’t edit anything yet.”
+## Why use Alexish MCP Desktop if I already use a coding harness?
 
-This is a request you can make in a single conversation. ChatGPT can read both files, locate the relevant code and show the difference. If you decide to fix it, you can turn the finding into a task, pass it to DeepSeek Harness and review the resulting Git diff in the same chat.
+I spent years discussing my projects with ChatGPT. Those conversations hold the decisions we made and the reasons we ruled out other options. When it came time to write code, I wanted to avoid explaining those decisions all over again to another assistant.
+
+I built Alexish MCP Desktop so I could **go from discussing a problem to working on my PC in the same chat**. If you use DeepSeek Harness, ChatGPT can brief it on the task and review what changed.
+
+> “We agreed that product codes are text. Yesterday’s CSV export turned `00123` into `123`. Find out why. Draft a task for DeepSeek and let me review it first.”
+
+1. **ChatGPT** compares the files, locates the relevant code and writes a task with a clear way to verify the fix.
+2. **DeepSeek Harness** receives the approved task in the project chat you choose. You can ask it to fix the export, run a test and save a report.
+3. **Back in ChatGPT**, ask it to compare the report with the Git diff and show what happens to `00123` after the fix. You decide whether to accept the work.
+
+ChatGPT uses the current conversation and, when memory is enabled, relevant details available from earlier chats. Alexish MCP Desktop does not read your entire ChatGPT history or forward it to DeepSeek. You can review the task before sending it.
 
 **Windows x64 · 11 interface languages · 39 MCP tools**  
 One installer includes Python, Tk and the OpenAI tunnel client. Standalone mode runs without a separate server. You can also use an existing Home server. DeepSeek Harness is optional.
