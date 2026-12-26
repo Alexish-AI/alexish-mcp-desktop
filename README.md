@@ -4,7 +4,9 @@
 
 **Connect your Windows PC to the ChatGPT conversations you already have in your browser.** Alexish MCP Desktop brings 39 tools to ChatGPT through an OpenAI tunnel. You choose which folders and windows to share.
 
-**[Download for Windows x64](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.1/Alexish-MCP-Desktop-Setup-0.7.1.exe)** · [SHA-256](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.1/SHA256SUMS.txt) · [Explore all 39 tools](#tools) · [Setup](#setup) · [Permissions](#permissions)
+**[Download for Windows x64](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.2/Alexish-MCP-Desktop-Setup-0.7.2.exe)** · [SHA-256](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.2/SHA256SUMS.txt) · [Explore all 39 tools](#tools) · [Setup](#setup) · [Permissions](#permissions)
+
+**New in [0.7.2](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/tag/v0.7.2)** · [How to grant access once on this PC](#permissions)
 
 ## Why use Alexish MCP Desktop if I already use a coding harness?
 
@@ -42,10 +44,10 @@ One installer includes Python, Tk and the OpenAI tunnel client. Standalone mode 
 ## Setup
 
 1. Use a ChatGPT workspace with access to custom Model Context Protocol (MCP) servers and tunnels. You’ll also need permission to configure a tunnel and a restricted key in OpenAI Platform.
-2. Download **`Alexish-MCP-Desktop-Setup-0.7.1.exe`**. The automatic *Source code* archives on GitHub contain the guides. To check the installer, run the PowerShell command below in the download folder and compare the result with [SHA256SUMS.txt](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.1/SHA256SUMS.txt).
+2. Download **`Alexish-MCP-Desktop-Setup-0.7.2.exe`**. The automatic *Source code* archives on GitHub contain the guides. To check the installer, run the PowerShell command below in the download folder and compare the result with [SHA256SUMS.txt](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/download/v0.7.2/SHA256SUMS.txt).
 
    ```powershell
-   Get-FileHash .\Alexish-MCP-Desktop-Setup-0.7.1.exe -Algorithm SHA256
+   Get-FileHash .\Alexish-MCP-Desktop-Setup-0.7.2.exe -Algorithm SHA256
    ```
 3. Run the installer. For a first installation, select **Standalone** in the connection wizard. If Desktop is already installed, choose the update option.
 4. Follow the wizard to create or select a tunnel. Enter its ID and a restricted API key with **Tunnels Read** and **Use** permissions. Keep the key in the wizard and out of chat. Choose a network route, then save and connect. Proxy-only mode stops if the configured HTTP proxy fails.
@@ -56,7 +58,21 @@ One installer includes Python, Tk and the OpenAI tunnel client. Standalone mode 
 
 ## Permissions
 
-- **Files and commands.** Desktop limits file tools to permitted folders. Arbitrary PowerShell commands, file deletion, remote Git operations and service changes require local approval. Review the command, path and effect in the Desktop panel before confirming.
+### Stop repeated requests on this PC
+
+By default, Desktop asks for each arbitrary PowerShell command, file or directory deletion, Git `fetch`, `pull` or `push`, and Windows service change.
+
+1. Once connected, open **Alexish MCP Desktop** from the system tray.
+2. In the local requests section, select **Full access without prompts** and confirm once on the PC.
+3. Ask ChatGPT to “Check `desktop_status` and tell me whether full access is enabled on this PC.” Look for `full_access_enabled`.
+
+Desktop remembers this choice for the connection across restarts and new chats. Clear the checkbox or use the red emergency stop button to restore prompts for future operations. Commands already running continue. Enabling the option never executes older pending requests.
+
+**What you allow.** Any client with access to this connection can run commands with your Windows account’s permissions. PowerShell can change files outside the project. Enable this only for trusted connections. ChatGPT, screen access and DeepSeek Harness permissions are separate.
+
+### Other permissions
+
+- **Files and Git.** File tools still enforce allowed folders and deletion hash checks. The `git_write` tool uses configured remotes and rejects forced pushes.
 - **Screen access.** Start with a single window and view-only access. Control is a separate permission. You can end a session in the panel. **Ctrl+Alt+Shift+F12** disables control quickly.
 - **Data sharing.** Text, command output and screenshots returned by tools become available to ChatGPT. Close sensitive windows and use a sample folder when trying the app.
 - **Harness and review.** Integration is off by default. Check the target chat’s permissions before assigning work. Completing a model response does not approve the task. Acceptance is a separate decision tied to the report’s SHA-256.
@@ -85,9 +101,9 @@ Use these tools on folders the owner has allowed in Desktop. You can work with a
 
 | Tool | What it does | Ask ChatGPT |
 | --- | --- | --- |
-| `desktop_status` | Check the installed version, connection mode and local permissions. | Which PC answered, which version of Desktop is running, and has ChatGPT reached it? |
+| `desktop_status` | Check the installed version, connection mode and full access setting. | Which PC answered, which version of Desktop is running, and has ChatGPT reached it? |
 | `desktop_read` | List, search, read or hash files in allowed folders. | Find `orders.csv` in the allowed Exports folder and show me its column names. |
-| `desktop_write` | Create, edit, copy, move or restore files. Deletion requires local approval. | Save the column names we just reviewed in a new file called `Exports/columns.txt`. Keep the CSV intact. |
+| `desktop_write` | Create, edit, copy, move or restore files. Desktop asks before deletion by default. | Save the column names we just reviewed in a new file called `Exports/columns.txt`. Keep the CSV intact. |
 | `desktop_git` | Inspect a local repository or commit selected files. | In the allowed Demo folder, show the last three commits and the uncommitted changes. |
 | `desktop_run` | Run a configured task or a PowerShell command and retrieve its output. | Run `Get-PSDrive -PSProvider FileSystem` and tell me how much space is left on each drive. |
 
@@ -129,9 +145,9 @@ These operations use the registered project as their starting point. File operat
 | --- | --- | --- |
 | `files_read` | Search project text, inspect metadata, compare two files or calculate a hash. | Compare `samples/expected.csv` with `out/actual.csv` in Demo. Show only the lines that differ. |
 | `files_write` | Create or edit project files with checks for intervening changes. Restore a backup by ID. | Add a case for `00123` to `tests/fixtures.csv` only if the file is unchanged since you read it. |
-| `files_delete` | Request removal of a specific project file or directory with local owner approval. | Request approval to delete only `out/old-sample.csv` from Demo. Leave the directory in place. |
+| `files_delete` | Delete a project file or directory with a recoverable backup. | Delete only `out/old-sample.csv` from Demo. Leave the directory in place. |
 | `git_read` | Inspect branches, commits, file history and differences between revisions. | Compare `main` and `fix/csv` in Demo. Which changes affect the exporter? |
-| `git_write` | Create a branch or commit selected files. Fetch, pull and push require local approval. | Commit only `export.py` and `tests/test_export.py` with the message “Preserve leading zeros”. Keep the commit local. |
+| `git_write` | Create a branch or commit selected files. Fetch, pull and push require local approval by default. | Commit only `export.py` and `tests/test_export.py` with the message “Preserve leading zeros”. Keep the commit local. |
 | `terminal` | Run a command in the project, check progress, read the output or stop the job. | In Demo, run `python -m unittest tests.test_export` with a 60-second timeout. Report the exit code and any failing test. |
 
 <a name="diagnostics"></a>
@@ -144,7 +160,7 @@ In standalone mode these tools describe the Windows PC running Desktop. Start wi
 | --- | --- | --- |
 | `server_status` | Get a snapshot of CPU, memory, disks, services, projects and the Desktop agent. | Give me a quick health check of this PC. Are any services set to start automatically currently stopped? |
 | `system_info` | Inspect hardware, processes, services or Windows events. Some readings depend on drivers and permissions. | Which graphics cards does Windows detect? Show the driver version if available. |
-| `system_control` | Request a service start, stop or restart. Windows permissions still apply after local approval. | On the test PC, request a restart of my service `DemoWorker` and report whether Windows allowed it. |
+| `system_control` | Request a service start, stop or restart. Windows checks your permissions in both modes. | On the test PC, request a restart of my service `DemoWorker` and report whether Windows allowed it. |
 | `audit` | Filter the local activity log by time, operation or outcome. The log contains metadata only. | List the last five failed operations. Show the time, operation name and error code for each. |
 | `performance` | Check how long MCP calls took, how much data they moved and which calls failed. | Which `files_read` calls took the longest in the last two hours? Include response sizes. |
 
@@ -181,6 +197,6 @@ DeepSeek Harness (DSH) is optional. If you have it installed, select its profile
 
 ## Feedback
 
-[Ask a question](https://github.com/Alexish-AI/alexish-mcp-desktop/discussions) · [Report a bug](https://github.com/Alexish-AI/alexish-mcp-desktop/issues/new) · [Email](mailto:contact@alexish.ru) · [Release notes](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/tag/v0.7.1)
+[Ask a question](https://github.com/Alexish-AI/alexish-mcp-desktop/discussions) · [Report a bug](https://github.com/Alexish-AI/alexish-mcp-desktop/issues/new) · [Email](mailto:contact@alexish.ru) · [Release notes](https://github.com/Alexish-AI/alexish-mcp-desktop/releases/tag/v0.7.2)
 
 For a useful bug report, include the Desktop version, Windows version, steps to reproduce, expected result and actual result. Remove API keys, personal data and confidential output.
